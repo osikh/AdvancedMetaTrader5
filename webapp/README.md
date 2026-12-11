@@ -1,4 +1,4 @@
-# TradingView clone (React + Next.js)
+# WebApp (ChartingView)
 
 A canvas-based trading chart workspace modelled on TradingView. No charting library: the renderer and all interactions are in `components/ChartCanvas.jsx`.
 
@@ -36,7 +36,7 @@ All data comes from MetaTrader 5 (there is no sample data). Until the bridge ser
 - Drag the price axis to stretch prices, drag the time axis to stretch time
 - Hold **Ctrl** (or turn on the magnet) to snap to the nearest Open/High/Low/Close
 - Lines (trend, ray, extended, arrow): hold Shift while drawing or dragging an end point to snap to horizontal, vertical or 45°
-- Long / Short position (left toolbar): click to place. Drag the circle to move the entry, the right square to change the end time, and the top/bottom squares to set target and stop; drag the body to move it all. Double-click it (or use the gear) for TradingView's settings: account size, lot size, risk (% or amount), leverage, target/stop in ticks or price, qty precision, colours, stats, compact/always-show stats, per-timeframe visibility, and a saved default (Template). On the chart it fills when price trades through the entry inside the box, then shows open or closed P&L at the first target or stop touch
+- Long / Short position (left toolbar): click to place. Drag the left circle (or the body) to move the whole position, the right square to stretch it to the right, and the left squares to move the target and stop up or down. Hovering a position shows its handles. Double-click it (or use the gear) for TradingView's settings: account size, lot size, risk (% or amount), leverage, target/stop in ticks or price, qty precision, colours, stats, compact/always-show stats, per-timeframe visibility, and a saved default (Template). On the chart it fills when price trades through the entry inside the box, then shows open or closed P&L at the first target or stop touch
 - Rectangle: corner handles resize freely (Shift: square); side handles move one edge (Shift: resize keeping the aspect ratio)
 - Del removes the selected drawing · Esc cancels · Ctrl+Z / Ctrl+Y undo/redo · Alt+A new alert
 - Start typing anywhere to open symbol search
