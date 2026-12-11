@@ -1,0 +1,5 @@
+.claudedesign/
+server/node_modules/
+
+# ignore the compiled EA version
+*.ex5

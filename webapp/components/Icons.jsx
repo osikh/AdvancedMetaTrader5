@@ -1,0 +1,73 @@
+import React from 'react';
+
+// Hand-drawn 28x28 stroke icons
+const P = {
+  cross: 'M14 4v20M4 14h20',
+  code: 'M10 8l-6 6 6 6M18 8l6 6-6 6M16 5l-4 18',
+  copy: 'M10 10h12v13H10zM6 5h12v3M6 5v13h3',
+  save: 'M6 5h13l4 4v14H6zM10 5v6h8V5M10 23v-7h9v7',
+  dot: 'M14 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',
+  arrow: 'M8 5l12 9-5.5 1.2L18 22l-2.4 1.1-3.4-6.6L8 20z',
+  trend: 'M6 22L22 6M6 22m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M22 6m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  ray: 'M7 21L25 5M7 21m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  extended: 'M3 25L25 3M10 18m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 10m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  arrowline: 'M6 22L22 6M22 6h-7M22 6v7',
+  hline: 'M3 14h22M14 14m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  hray: 'M10 14h16M8 14m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  vline: 'M14 3v22M14 14m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  crossline: 'M14 3v22M3 14h22',
+  fib: 'M4 6h20M4 11h20M4 16h20M4 22h20M6 22L22 6',
+  rect: 'M6 8h16v12H6zM6 8m-1.5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M22 20m-1.5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
+  ellipse: 'M14 7c6 0 10 3.1 10 7s-4 7-10 7S4 17.9 4 14s4-7 10-7z',
+  brush: 'M5 21c3 0 4-2 5-4s3-3 5-1-1 5 2 5 4-6 6-9',
+  text: 'M7 7h14M14 7v15M11 22h6',
+  measure: 'M4 20L20 4l4 4L8 24zM9 15l2 2M12 12l2 2M15 9l2 2',
+  magnet: 'M8 5v9a6 6 0 0 0 12 0V5h-4v9a2 2 0 0 1-4 0V5zM8 9h4M16 9h4',
+  stay: 'M6 22l3-1 11-11-2-2L7 19zM16 8l2 2M18 18v-3a2 2 0 0 1 4 0v3M17 18h6v5h-6z',
+  lock: 'M8 13h12v10H8zM10 13V9a4 4 0 0 1 8 0v4',
+  unlock: 'M8 13h12v10H8zM10 13V9a4 4 0 0 1 7.5-2',
+  eye: 'M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14zM14 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  eyeoff: 'M3 14s4-7 11-7 11 7 11 7-4 7-11 7S3 14 3 14zM5 23L23 5',
+  trash: 'M6 8h16M11 8V5h6v3M8 8l1 15h10l1-15M12 12v7M16 12v7',
+  search: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM17 17l6 6',
+  plus: 'M14 6v16M6 14h16',
+  candles: 'M9 4v4M9 18v5M6 8h6v10H6zM19 6v5M19 19v4M16 11h6v8h-6z',
+  barsT: 'M9 5v18M5 9h4M9 18h4M19 5v18M15 12h4M19 16h4',
+  hollow: 'M9 4v4M9 18v5M6 8h6v10H6zM19 6v5M19 19v4M16 11h6v8h-6z',
+  lineT: 'M4 20l6-7 5 4 9-11',
+  area: 'M4 20l6-7 5 4 9-11v18H4z',
+  ha: 'M9 4v4M9 18v5M6 8h6v10H6zM19 6v5M19 19v4M16 11h6v8h-6zM6 13h6',
+  fx: 'M5 22c3 0 3-3 4-8s1-8 5-8M6 12h7M15 13l7 8M22 13l-7 8',
+  layout: 'M5 5h18v18H5zM14 5v18M5 14h18',
+  layout1: 'M5 5h18v18H5z', layout2: 'M5 5h18v18H5zM14 5v18', layout2h: 'M5 5h18v18H5zM5 14h18', layout4: 'M5 5h18v18H5zM14 5v18M5 14h18',
+  alarm: 'M14 7a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM14 11v4l3 2M5 7l3-3M23 7l-3-3',
+  replay: 'M14 5a9 9 0 1 1-8.5 6M5 5v6h6M12 11v6l5-3z',
+  undo: 'M9 10h9a5 5 0 0 1 0 10h-6M9 10l4-4M9 10l4 4',
+  redo: 'M19 10h-9a5 5 0 0 0 0 10h6M19 10l-4-4M19 10l-4 4',
+  gear: 'M14 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1',
+  camera: 'M5 9h4l2-3h6l2 3h4v13H5zM14 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  full: 'M5 11V5h6M17 5h6v6M23 17v6h-6M11 23H5v-6',
+  list: 'M5 7h18M5 14h18M5 21h18',
+  bell: 'M14 4a6 6 0 0 0-6 6v5l-3 4h18l-3-4v-5a6 6 0 0 0-6-6zM11 22a3 3 0 0 0 6 0',
+  tree: 'M6 5h6v5H6zM16 12h6v5h-6zM16 20h6v4h-6zM9 10v12h7M9 14h7',
+  x: 'M8 8l12 12M20 8L8 20',
+  pencil: 'M6 22l1.2-4.6L18.6 6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L10.6 20.8zM16.5 8.1l3.4 3.4',
+  long: 'M5 5v18h18M9 13h14M9 13V6h14v7M9 13v6h14v-6M5 13h4M16 11.5v-3M14.5 10l1.5-1.5 1.5 1.5',
+  short: 'M5 5v18h18M9 13h14M9 13V6h14v7M9 13v6h14v-6M5 13h4M16 8.5v3M14.5 10l1.5 1.5 1.5-1.5',
+  chev: 'M9 12l5 5 5-5',
+  chevR: 'M12 9l5 5-5 5',
+  play: 'M9 6l13 8-13 8z', pause: 'M9 6h3v16H9zM16 6h3v16h-3z', step: 'M6 6l10 8-10 8zM19 6v16', back: 'M22 6L12 14l10 8zM9 6v16',
+  clone: 'M9 9h12v12H9zM5 5h12v4M5 5v12h4',
+  cal: 'M5 7h18v16H5zM5 12h18M10 4v5M18 4v5',
+  clock: 'M14 5a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14 9v5l3 2',
+  edit: 'M6 22l3-1 12-12-2-2L7 19zM17 7l2 2',
+  scissors: 'M8 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 25a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM10 8l14 14M10 20L24 6',
+};
+export function Icon({ n, size = 22, style }) {
+  const filled = n === 'dot' || n === 'play';
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d={P[n] || P.x} />
+    </svg>
+  );
+}

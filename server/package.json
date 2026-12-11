@@ -1,0 +1,20 @@
+{
+  "name": "freetradingview-mt5-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-way bridge between the MT5 TVBridge EA (TCP) and the FreeTradingView web app (WebSocket).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "fake-ea": "node tools/fake-ea.js",
+    "test": "node tools/selftest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
